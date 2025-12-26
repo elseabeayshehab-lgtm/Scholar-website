@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loading | Educational Platform</title>
+<link rel="shortcut icon" href="C:\Users\40151013\Downloads\online-education.png" type="image/x-icon">
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+/* MAIN CONTAINER */
+.loader-container {
+  text-align: center;
+}
+
+/* TITLE */
+.loader-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.loader-container p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+/* ROTATING IMAGES */
+.image-rotator {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  margin: auto;
+  animation: spin 10s linear infinite;
+}
+
+.image-rotator img {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+}
+
+/* IMAGE POSITIONS */
+.image-rotator img:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%); }
+.image-rotator img:nth-child(2) { right: 0; top: 50%; transform: translateY(-50%); }
+.image-rotator img:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); }
+.image-rotator img:nth-child(4) { left: 0; top: 50%; transform: translateY(-50%); }
+
+/* LOADING BAR */
+.loading-bar {
+  width: 280px;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  margin: 40px auto 0;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 0%;
+  height: 100%;
+  background: #00eaff;
+  animation: load 5s linear forwards;
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes load {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FLOATING PARTICLES */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-40px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.5; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader-container">
+  <h1>Eductional Learning Platform</h1>
+  <p>Loading knowledge for you...</p>
+
+  <div class="image-rotator">
+    <!-- Replace these images -->
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135810.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135800.png">
+  </div>
+
+  <div class="loading-bar">
+    <div class="loading-progress"></div>
+  </div>
+</div>
+
+<!-- PARTICLES -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let particle = document.createElement("div");
+  particle.className = "particle";
+  particle.style.left = Math.random() * window.innerWidth + "px";
+  particle.style.top = Math.random() * window.innerHeight + "px";
+  particle.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(particle);
+}
+
+/* REDIRECT AFTER 5 SECONDS */
+setTimeout(() => {
+  window.location.href = "register form.html";
+}, 5000);
+</script>
+
+</body>
+</html>
